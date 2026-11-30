@@ -604,54 +604,29 @@
   ],
   "menu": [
     {
-      "date": "16/11/2026",
+      "date": "30/11/2026",
       "cafeteria": "root",
-      "items": "Grjónagrautur með kanilsykri\nPersneskur saffran-kjúklingur með jógúrt–myntusósu, granateplum og smælki\nSteikt ýsa í raspi með lauksmjöri, kapers og smælki\nFylltar paprikur með villisveppum, kínóa og tahinisósu\nHvítlauks- og basilmarineraðir kirsuberjatómatar"
+      "items": "Graskers- og eplasúpa (V)\nPaprikukjúklingur að ungverskum hætti með steinseljukartöflum og sýrðum rjóma\nÝsa í salsa verde-brauðhjúp með steinseljukartöflum og sítrónu\nRatatouille með hvítum baunum og kryddjurtapolentu\nRauðkál með greipaldini, avókadó og ristuðu sesami"
     },
     {
-      "date": "17/11/2026",
+      "date": "01/12/2026",
       "cafeteria": "root",
-      "items": "Jarðskokkasúpa með ristuðum heslihnetum og graslauksolíu\nRigatoni bolognese með parmesan og basilíku\nGnocchi með ristuðu graskeri, salvíu og stökkum fræjum\nAsískt salat með pak choi, appelsínum og yuzu-vinaigrette"
+      "items": "Blómkáls- og kartöflusúpa\nBeef Bourguignon með kartöflumús og ostabrauði\nSveppa- og linsubauna-bourguignon með kartöflumús\nRósakáls- og grænkálssalat"
     },
     {
-      "date": "18/11/2026",
+      "date": "02/12/2026",
       "cafeteria": "root",
-      "items": "Léttreykt tómatsúpa með chorizo og basilolíu\nHarissa-kjúklingur með jógúrt–tahinisósu og jasmine-hrísgrjónum\nÞorskur að hætti Miðjarðarhafsins með ólífum, salsa verde og jasmine-hrísgrjónum\nHarissa-tófú með rótargrænmeti, pistasíum og mangósalsa\nGúrku-, radísu- og grænbaunasalat með myntu"
+      "items": "Mexíkósk kjúklingasúpa\nLasagne með hvítlauksbrauði\nSteiktur saltfiskur í alioli-hjúp með kremuðu spínati og catalana-sósu\nPolenta með smjörbauna-puttanesca\nBrokkolíhrásalat með trönuberjum og ristuðum graskersfræjum"
     },
     {
-      "date": "19/11/2026",
+      "date": "03/12/2026",
       "cafeteria": "root",
-      "items": "Græn karrísúpa með rótargrænmeti, kóríander og lime\nLambaprime með rósmarínkartöflum, ristuðu rótargrænmeti og rauðvínssósu\nHnetusteik með rósmarínkartöflum, ristuðu rótargrænmeti og villisveppasósu\nEggaldinsalat með chermoula"
+      "items": "Blaðlauks- og kartöflusúpa (V)\nJólagljáður hamborgarhryggur með gratín-kartöflum og rauðvínssósu\nBlómkálssteik marineruð í sumac og tahini\nHátíðar-Waldorfsalat með eplum, sellerí og vínberjum"
     },
     {
-      "date": "20/11/2026",
+      "date": "04/12/2026",
       "cafeteria": "root",
-      "items": "Aspassúpa með estragoni og stökkum brauðteningum\nLíbanskt nauta-arayes í pítubrauði með toum, súrsuðum rauðlauk og sumac\nSteiktir sveppir og spínat á rjómalagaðri polentu með furuhnetum og gremolata\nSpergilkálssalat með granateplum og sinnepsvinaigrette"
-    },
-    {
-      "date": "23/11/2026",
-      "cafeteria": "root",
-      "items": "Sætkartöflusúpa með appelsínu, ancho-chili og graskersfræjakremi\nKjúklingur Alfredo með ristuðum kartöflum\nSteinbítur með sítrussósu, stökkum lauk og ristuðum kartöflum\nÍtalskt linsubauna-bolognese með hvítlauksbrauði og fersku salati\nPerlucouscous og ristuð paprika"
-    },
-    {
-      "date": "24/11/2026",
-      "cafeteria": "root",
-      "items": "Klassísk íslensk kjötsúpa\nTælenskar kjötbollur í kókossósu með thai-basil og steiktu eggi\nJollof-hrísgrjón með svörtum baunum\nJapanskt grænmetis-gyoza með kimchi\nSalat með bankabyggi"
-    },
-    {
-      "date": "25/11/2026",
-      "cafeteria": "root",
-      "items": "Gulrótar-, engifer- og svart-hvítlaukssúpa\nOfnbakaður kjúklingur með soja og engifer\nChili & Teriyaki Lax með hrísgrjónum\nBakaðir jarðskokkar og sætar kartöflur\nTamarindgljáðar rauðrófur með svörtum baunum og sesami"
-    },
-    {
-      "date": "26/11/2026",
-      "cafeteria": "root",
-      "items": "Ristuð rósakálssúpa með vorlauk\nÞakkargjörðar kalkúnn með mangógljáa\nHnetusteik með rósmarínkartöflum, ristuðu rótargrænmeti og villisveppasósu\nBlómkáls-couscous\nRistað grasker\nPekanbaka"
-    },
-    {
-      "date": "27/11/2026",
-      "cafeteria": "root",
-      "items": "Toscana-baunasúpa\nBao-bollur með rifnu nautakjöti\nGochujang-blómkál\nKaramellíserað hvítkál með perlubyggi"
+      "items": "Kínversk súrsæt og sterk sveppasúpa\nVíetnamskt kjúklingakarrí með jasmine-hrísgrjónum\nFalafel með hummus, rauðlauk, raita og arabísku brauði\nKramdar gúrkur með ananas, taíbasilíku og chili–lime-dressingu"
     }
   ],
 

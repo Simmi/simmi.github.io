@@ -959,8 +959,10 @@ body.mode-highlight {
   animation: logoReveal 1.4s cubic-bezier(0.34, 1.2, 0.64, 1) both;
 }
 
-/* Animated mark stacked above the wordmark. Sizes are relative to
-   the wordmark width, matching the proportions of logo_with_text.svg */
+/* Mark (currently the Christmas-hat version) stacked above the wordmark.
+   Sizes are relative to the wordmark width. The rings take up the lower
+   ~57% of the hat image, so 0.65 keeps them the size they were in
+   logo_with_text.svg (0.37 of the wordmark width). */
 .logo-stack {
   --logo-w: clamp(280px, 38vw, 680px);
   width: var(--logo-w);
@@ -972,7 +974,7 @@ body.mode-highlight {
 }
 
 .logo-mark {
-  height: calc(var(--logo-w) * 0.37);
+  height: calc(var(--logo-w) * 0.65);
   width: auto;
 }
 

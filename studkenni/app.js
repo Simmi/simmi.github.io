@@ -785,7 +785,10 @@ function renderDefault(secondaries = []) {
   const panels = secondaries.map(secondaryPanelHtml);
   const logo = `
     <div class="logo-screen">
-      <img class="logo-img" src="images/logo_with_text.svg" alt="Auðkenni">
+      <div class="logo-stack">
+        <img class="logo-mark" src="images/Jólahúfuauðkenni.svg" alt="">
+        <img class="logo-text" src="images/logo_text_only.svg" alt="Auðkenni">
+      </div>
     </div>`;
   document.getElementById('app').innerHTML = panels.length === 0 ? logo : `
     <div class="default-screen split">

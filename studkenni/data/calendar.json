@@ -564,6 +564,39 @@
       "showPresenterAvatar": false
     },
     {
+      "title": "Fjölskyldu jólaföndur",
+      "sub_title": "Stuðkenni x Stella",
+      "date": "15/12/2026 16:30",
+      "registration_deadline": "11/12/2026 12:00",
+      "registration_promo_days_before": 10,
+      "color": "#425542",
+      "promo_days_before": 3,
+      "priority": 2,
+      "graphic": [
+        "images/events/jol_tre.png"
+      ],
+      "description": "Byrjar kl 10:30 á kaffistofunni 3. hæð\nPiparkökumálun - merkimiðaskreytingar - blöð & litir\nDominos pizza í matinn kl 17:00\nJólasveinninn mætir á svæðið kl 17:30\nAllir velkomnir",
+      "registration_description": "",
+      "facts": [],
+      "showPresenterAvatar": false,
+      "test_display": false
+    },
+    {
+      "title": "Litlu jól Stuðkennis",
+      "date": "10/12/2026 9:00",
+      "color": "#0D5F69",
+      "promo_days_before": 5,
+      "priority": 2,
+      "graphic": [
+        "images/events/jol_sægrænn.jpg"
+      ],
+      "description": "JÓLAPEYSUPEMA, HEITT KAKÓ,\nLEYNIVINAGJÖF & KÓSÝ STEMNING\nVIÐMIÐ FYRIR LEYNIVINAGJÖF ERU 3.000KR",
+      "registration_description": "",
+      "facts": [],
+      "showPresenterAvatar": false,
+      "test_display": false
+    },
+    {
       "title": "Jólaboð Halla og Giggu",
       "date": "21/11/2026",
       "color": "#D3011C",
@@ -581,6 +614,7 @@
   "temporarilyHiddenPresentationAvatarGraphics": [
     "images/people/pixar_halli_kynnir.png"
   ],
+  "christmasTheme": true,
   "presentationAvatarGraphics": [
     "images/people/stjorn/pixar_snorri_kynnir.png",
     "images/people/stjorn/pixar_erla_kynnir.png",

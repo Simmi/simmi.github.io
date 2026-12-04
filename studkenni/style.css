@@ -663,6 +663,21 @@ body.mode-event {
   animation: slideFromRight 0.5s ease 0.6s both;
 }
 
+.event-subtitle {
+  font-size: clamp(1.3rem, 2.6vw, 3.4rem);
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 1.5vh;
+  animation: slideFromRight 0.5s ease 0.45s both;
+}
+
+.event-minor-subtitle {
+  font-size: clamp(1rem, 1.6vw, 2.2rem);
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: -0.8vh;
+}
+
 .event-countdown {
   font-family: 'Paytone One', sans-serif;
   font-size: clamp(2.5rem, 5.5vw, 8rem);
@@ -934,6 +949,68 @@ body.mode-highlight {
   position: absolute;
   left: 0;
   color: #FF6B6B;
+}
+
+/* Christmas theme for the lunch menu screen ("christmasTheme": true in calendar.json) */
+body.mode-highlight.xmas {
+  background: linear-gradient(-45deg, #0F3D2E, #1E5A3C, #7A1420, #0F3D2E);
+  background-size: 400% 400%;
+  animation: gradientFlow 24s ease infinite;
+}
+
+body.xmas .highlight-screen {
+  position: relative;
+  z-index: 1;
+}
+
+body.xmas .highlight-header {
+  color: #FFF6E0;
+  text-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.25),
+    0 8px 30px rgba(255, 215, 120, 0.45);
+}
+
+body.xmas .highlight-card {
+  border: 3px solid rgba(240, 200, 110, 0.85);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.35),
+    0 0 0 6px rgba(240, 200, 110, 0.15);
+}
+
+body.xmas .highlight-menu-item::before {
+  color: #C8102E;
+}
+
+body.xmas .highlight-menu-item:nth-child(even)::before {
+  color: #1E7A46;
+}
+
+.xmas-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -2rem;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  animation-name: xmasFall, xmasSway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+
+@keyframes xmasFall {
+  to { top: 105%; }
+}
+
+@keyframes xmasSway {
+  from { transform: translateX(-1.5vw) rotate(0deg); }
+  to   { transform: translateX(1.5vw) rotate(90deg); }
 }
 
 /* ══════════════════════════════════════════════════════════

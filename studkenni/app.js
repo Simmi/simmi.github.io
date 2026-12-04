@@ -56,10 +56,17 @@ function ageLabel(age) {
   return ` · ${age} ${unit}`;
 }
 
+// Event dates are "DD/MM/YYYY", optionally followed by a time: "DD/MM/YYYY HH:MM"
+function splitDateTime(str) {
+  const [date, time] = str.trim().split(/\s+/);
+  return { date, time: time ?? null };
+}
+
 function eventDateLabel(dateStr) {
-  const [dd, mm, yyyy] = dateStr.split('/').map(Number);
+  const { date, time } = splitDateTime(dateStr);
+  const [dd, mm, yyyy] = date.split('/').map(Number);
   const weekday = WEEKDAYS[new Date(yyyy, mm - 1, dd).getDay()];
-  return `${weekday} ${dd}. ${MONTHS[mm - 1]}`;
+  return `${weekday} ${dd}. ${MONTHS[mm - 1]}${time ? ` kl. ${time}` : ''}`;
 }
 
 // Returns the set of MM-DD strings to check for birthdays.
@@ -163,7 +170,7 @@ function makeConfetti(canvas) {
 function daysUntil(dateStr) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const [dd, mm, yyyy] = dateStr.split('/');
+  const [dd, mm, yyyy] = splitDateTime(dateStr).date.split('/');
   const target = new Date(Number(yyyy), Number(mm) - 1, Number(dd));
   target.setHours(0, 0, 0, 0);
   return Math.round((target - today) / (1000 * 60 * 60 * 24));
@@ -182,12 +189,20 @@ function parseDeadline(str) {
 // (phase 'registration', counting down to the deadline) during the
 // registration_promo_days_before window (falls back to promo_days_before).
 // After the deadline it is promoted as usual ahead of the event date.
+// test_display shows the event regardless of its dates (to preview it):
+// true as the event itself, "registration" as its registration panel.
 // Sorted by priority (1=main first) then by days remaining.
 function getActiveEvents(events) {
   const now = new Date();
   return events
     .map(e => {
       const base = { ...e, priority: e.priority ?? 1 };
+      if (e.test_display === 'registration' && e.registration_deadline) {
+        const deadline = parseDeadline(e.registration_deadline);
+        return { ...base, phase: 'registration', days: Math.max(daysUntil(deadline.date), 0), deadline };
+      }
+      if (e.test_display === true)
+        return { ...base, phase: 'event', days: Math.max(daysUntil(e.date), 0) };
       if (e.registration_deadline) {
         const deadline = parseDeadline(e.registration_deadline);
         const days = daysUntil(deadline.date);
@@ -463,6 +478,7 @@ function secondaryRegistrationHtml(event) {
       <div class="event-minor-info">
         <div class="event-label event-label--registration">Skráning opin</div>
         <div class="event-minor-title">${event.title}</div>
+        ${event.sub_title ? `<div class="event-minor-subtitle">${event.sub_title}</div>` : ''}
         <div class="event-minor-event-date">${eventDateLabel(event.date)}</div>
         <div class="event-minor-countdown">${registrationHeadline(event)}</div>
         <div class="event-minor-deadline">${registrationDeadlineLabel(event)}</div>
@@ -481,6 +497,7 @@ function secondaryEventHtml(event) {
     <div class="event-minor-info">
       <div class="event-label">Einnig væntanlegt</div>
       <div class="event-minor-title">${event.title}</div>
+      ${event.sub_title ? `<div class="event-minor-subtitle">${event.sub_title}</div>` : ''}
       <div class="event-minor-countdown">${countdownText(event.days)}</div>
       ${event.description ? `<div class="event-minor-description">${nl2br(event.description)}</div>` : ''}
     </div>`;
@@ -578,6 +595,7 @@ function renderEvent(main, secondaries = [], avatarGraphics = []) {
           <div class="event-label">Væntanlegt</div>
           <div class="event-date">${eventDateLabel(main.date)}</div>
           <div class="event-title">${main.title}</div>
+          ${main.sub_title ? `<div class="event-subtitle">${main.sub_title}</div>` : ''}
           ${poster ? `<div class="event-body"><div class="event-body-text">` : ''}
           <div class="event-countdown">${countdownText(main.days)}</div>
           <div class="event-description">${nl2br(main.description)}</div>
@@ -715,9 +733,23 @@ function renderBirthday(people, confetti, cakesSince, secondaries = []) {
   });
 }
 
+// Falling snow for the Christmas theme; flakes get random position, size and speed
+function snowHtml(count = 40) {
+  const flakes = Array.from({ length: count }, () => {
+    const size = (0.6 + Math.random() * 1.4).toFixed(2);
+    const left = (Math.random() * 100).toFixed(1);
+    const duration = (9 + Math.random() * 12).toFixed(1);
+    const delay = (-Math.random() * 20).toFixed(1);
+    const sway = (2 + Math.random() * 4).toFixed(1);
+    return `<span class="xmas-flake" style="left:${left}%;font-size:${size}rem;animation-duration:${duration}s,${sway}s;animation-delay:${delay}s,${delay}s">❄</span>`;
+  });
+  return `<div class="xmas-snow" aria-hidden="true">${flakes.join('')}</div>`;
+}
+
 function renderHighlight(highlight, secondaries = []) {
+  const xmas = highlight.isMenu && highlight.christmas;
   document.body.style.background = '';
-  document.body.className = 'mode-highlight';
+  document.body.className = `mode-highlight${xmas ? ' xmas' : ''}`;
   const images = Array.isArray(highlight.image) ? highlight.image : [highlight.image];
   const img    = images[0];
   const isPath = img && img.includes('/');
@@ -753,8 +785,9 @@ function renderHighlight(highlight, secondaries = []) {
     </div>`;
 
   document.getElementById('app').innerHTML = `
+    ${xmas ? snowHtml() : ''}
     <div class="highlight-screen${hasSecondary ? ' split' : ''}">
-      <div class="highlight-header">${sparkleIcon()} Í dag ${sparkleIcon()}</div>
+      <div class="highlight-header">${xmas ? '🎄 Í dag 🎄' : `${sparkleIcon()} Í dag ${sparkleIcon()}`}</div>
       ${hasSecondary ? `
         <div class="highlight-body">
           <div class="highlight-main">${card}</div>
@@ -875,7 +908,7 @@ async function init() {
   const confetti = makeConfetti(canvas);
 
   try {
-    const { people, events = [], highlights = [], cafeterias = [], menu = [], cakes_since: cakesSince = 2026, presentationAvatarGraphics = [] } = await fetch('data/calendar.json').then(r => r.json());
+    const { people, events = [], highlights = [], cafeterias = [], menu = [], cakes_since: cakesSince = 2026, presentationAvatarGraphics = [], christmasTheme = false } = await fetch('data/calendar.json').then(r => r.json());
     // Yule Lads live in their own file since they're the same every year;
     // a missing or broken file just means no jólasveinn panel
     const jolasveinar = await fetch('data/jolasveinar.json').then(r => r.json()).catch(() => []);
@@ -937,7 +970,7 @@ async function init() {
     } else if (now.getHours() < MENU_CUTOFF_HOUR && todayMenuEntries.length > 0) {
       const entry = todayMenuEntries[0];
       const cafDef = cafeteriaMap[entry.cafeteria] ?? cafeterias[0] ?? {};
-      const menuHighlight = { title: cafDef.title ?? 'Matseðill', text: entry.items, image: cafDef.graphic ?? '🍽️', headerGraphic: !!cafDef.graphic, isMenu: true };
+      const menuHighlight = { title: cafDef.title ?? 'Matseðill', text: entry.items, image: cafDef.graphic ?? '🍽️', headerGraphic: !!cafDef.graphic, isMenu: true, christmas: christmasTheme === true };
       const wcSecondaries = [...sidePanels];
       todayHighlights.forEach(h => wcSecondaries.push({ type: 'highlight', data: h }));
       if (wcStandings) wcSecondaries.push(wcStandings);

@@ -812,18 +812,20 @@ function renderHighlight(highlight, secondaries = []) {
   }
 }
 
-function renderDefault(secondaries = []) {
+function renderDefault(secondaries = [], christmas = false) {
   document.body.style.background = '';
-  document.body.className = 'mode-default';
+  document.body.className = `mode-default${christmas ? ' xmas' : ''}`;
   const panels = secondaries.map(secondaryPanelHtml);
+  // Christmas variants: gold rings and a warm-white wordmark for the dark background
+  const suffix = christmas ? '_jol' : '';
   const logo = `
     <div class="logo-screen">
       <div class="logo-stack">
-        <img class="logo-mark" src="images/Jólahúfuauðkenni.svg" alt="">
-        <img class="logo-text" src="images/logo_text_only.svg" alt="Auðkenni">
+        <img class="logo-mark" src="images/Jólahúfuauðkenni${suffix}.svg" alt="">
+        <img class="logo-text" src="images/logo_text_only${suffix}.svg" alt="Auðkenni">
       </div>
     </div>`;
-  document.getElementById('app').innerHTML = panels.length === 0 ? logo : `
+  document.getElementById('app').innerHTML = (christmas ? snowHtml() : '') + (panels.length === 0 ? logo : `
     <div class="default-screen split">
       ${logo}
       <div class="event-minor" id="secondary-panel" style="transition: opacity 0.6s ease;">
@@ -837,7 +839,7 @@ function renderDefault(secondaries = []) {
           </div>` : ''}
       </div>
     </div>
-  `;
+  `);
   if (panels.length > 1) startSecondaryRotation(panels);
 }
 
@@ -978,7 +980,7 @@ async function init() {
     } else if (todayHighlights.length > 0) {
       renderHighlight(todayHighlights[0], [...sidePanels, ...(wcStandings ? [wcStandings] : [])]);
     } else {
-      renderDefault(sidePanels);
+      renderDefault(sidePanels, christmasTheme === true);
     }
 
     renderUpcomingWidget(people);

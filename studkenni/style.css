@@ -951,16 +951,23 @@ body.mode-highlight {
   color: #FF6B6B;
 }
 
-/* Christmas theme for the lunch menu screen ("christmasTheme": true in calendar.json) */
-body.mode-highlight.xmas {
+/* Christmas theme for the lunch menu and logo screens ("christmasTheme": true in calendar.json) */
+body.mode-highlight.xmas,
+body.mode-default.xmas {
   background: linear-gradient(-45deg, #0F3D2E, #1E5A3C, #7A1420, #0F3D2E);
   background-size: 400% 400%;
   animation: gradientFlow 24s ease infinite;
 }
 
-body.xmas .highlight-screen {
+body.xmas .highlight-screen,
+body.xmas .logo-screen,
+body.xmas .default-screen {
   position: relative;
   z-index: 1;
+}
+
+body.xmas .logo-stack {
+  filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.35));
 }
 
 body.xmas .highlight-header {

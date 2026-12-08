@@ -638,29 +638,69 @@
   ],
   "menu": [
     {
-      "date": "30/11/2026",
+      "date": "07/12/2026",
       "cafeteria": "root",
-      "items": "Graskers- og eplasúpa (V)\nPaprikukjúklingur að ungverskum hætti með steinseljukartöflum og sýrðum rjóma\nÝsa í salsa verde-brauðhjúp með steinseljukartöflum og sítrónu\nRatatouille með hvítum baunum og kryddjurtapolentu\nRauðkál með greipaldini, avókadó og ristuðu sesami"
+      "items": "Jarðskokkasúpa með ristuðum heslihnetum og graslauksolíu\nPersneskur saffran-kjúklingur með jógúrt–myntusósu, granateplum og smælki\nSteikt ýsa í raspi með lauksmjöri, kapers og smælki\nFylltar paprikur með shiitake-, ostrusveppa- og kínóafyllingu, tahinisósu og ferskum kryddjurtum\nEplasalat með súrkáli, dilli og ristuðum sólblómafræjum"
     },
     {
-      "date": "01/12/2026",
+      "date": "08/12/2026",
       "cafeteria": "root",
-      "items": "Blómkáls- og kartöflusúpa\nBeef Bourguignon með kartöflumús og ostabrauði\nSveppa- og linsubauna-bourguignon með kartöflumús\nRósakáls- og grænkálssalat"
+      "items": "Rauðrófusúpa með piparrót, dilli og vegan sýrðum rjóma\nRigatoni bolognese með parmesan og basilíku\nGnocchi með ristuðu graskeri, salvíu og stökkum fræjum\nBeluga-linsusalat með ristaðri svartrót, steinselju, sítrónu og ristuðum heslihnetum"
     },
     {
-      "date": "02/12/2026",
+      "date": "09/12/2026",
       "cafeteria": "root",
-      "items": "Mexíkósk kjúklingasúpa\nLasagne með hvítlauksbrauði\nSteiktur saltfiskur í alioli-hjúp með kremuðu spínati og catalana-sósu\nPolenta með smjörbauna-puttanesca\nBrokkolíhrásalat með trönuberjum og ristuðum graskersfræjum"
+      "items": "Léttreykt tómatsúpa með chorizo og basilolíu\nHarissa-kjúklingur með jógúrt–tahinisósu og jasmine-hrísgrjónum\nÞorskur að hætti Miðjarðarhafsins með ólífum, salsa verde og jasmine-hrísgrjónum\nMisógljáð eggaldin með bankabyggi, súrsuðum rauðlauk og vorlauk\nSpergilkálssalat með granateplum og sinnepsvinaigrette"
     },
     {
-      "date": "03/12/2026",
+      "date": "10/12/2026",
       "cafeteria": "root",
-      "items": "Blaðlauks- og kartöflusúpa (V)\nJólagljáður hamborgarhryggur með gratín-kartöflum og rauðvínssósu\nBlómkálssteik marineruð í sumac og tahini\nHátíðar-Waldorfsalat með eplum, sellerí og vínberjum"
+      "items": "Ristuð sellerírótarsúpa með eplum og stökkri salvíu\nPurusteik með brúnuðum timjan-kartöflum, heimalöguðu jólarauðkáli, eplasinnepi og villisveppasósu\nHnetusteik með brúnuðum timjan-kartöflum, heimalöguðu jólarauðkáli, eplasinnepi og villisveppasósu\nGrænkálssalat með perum, ristuðum valhnetum, granateplum og stökku tempeh-beikoni"
     },
     {
-      "date": "04/12/2026",
+      "date": "11/12/2026",
       "cafeteria": "root",
-      "items": "Kínversk súrsæt og sterk sveppasúpa\nVíetnamskt kjúklingakarrí með jasmine-hrísgrjónum\nFalafel með hummus, rauðlauk, raita og arabísku brauði\nKramdar gúrkur með ananas, taíbasilíku og chili–lime-dressingu"
+      "items": "Græn karrísúpa með rótargrænmeti, kóríander og lime\nShawarma-nautakjöt í flatbrauði með hvítlaukssósu, súrsuðum næpum og steinselju\nKimchi-steikt hrísgrjón með stökku tófúi, beech-sveppum, vorlauk og ristuðu sesami\nHvítlauks- og basilmarineraðir kirsuberjatómatar"
+    },
+    {
+      "date": "14/12/2026",
+      "cafeteria": "root",
+      "items": "Marokkósk linsubaunasúpa\nPiri-piri-kjúklingur með límónu og chili\nÞorskur með gremolata\nKryddaðar smjörbaunir með spínati, sumak og sítrónu\nTómatsalat"
+    },
+    {
+      "date": "15/12/2026",
+      "cafeteria": "root",
+      "items": "Kartöflu- og blaðlaukssúpa með ristuðum hvítlauk\nNautakjöt með plómu- og svartpipargljáa\nRistað grasker með svörtum hrísgrjónum\nSpergilkál og vínber með hampfræjum"
+    },
+    {
+      "date": "16/12/2026",
+      "cafeteria": "root",
+      "items": "Reykt papriku- og svartbaunasúpa\nFajitas-kjúklingur\nSteinbítur með svartediksponzu og engiferolíu\nSætkartöflu-enchilada\nSalathjörtu með avókadó og agúrku"
+    },
+    {
+      "date": "17/12/2026",
+      "cafeteria": "root",
+      "items": "Kúrbítssúpa með basilíku\nLambaskanki kleftiko með sítrónu og oregano\nReyktar gulrætur með hvítbaunakremi\nGúrku- og eplasalat með myntu"
+    },
+    {
+      "date": "18/12/2026",
+      "cafeteria": "root",
+      "items": "Sætkartöflu- og sítrónugrassúpa\nSatay-kjúklingur\nTempura-spergilkál með ristuðum kjúklingabaunum\nVíetnamskt hrísgrjónanúðlusalat"
+    },
+    {
+      "date": "21/12/2026",
+      "cafeteria": "root",
+      "items": "Blómkáls- og kartöflusúpa\nKjötbollur í brúnni sósu með smælki og týtuberjasultu\nLanga í Orly með kryddjurtaremúlaði\nPasta með basilpestó, ristuðum kirsuberjatómötum og klettasalati\nNýrnabaunasalat með rauðlauk, steinselju og sítrónu"
+    },
+    {
+      "date": "22/12/2026",
+      "cafeteria": "root",
+      "items": "Maíssúpa með límónu og kóríander\nChili con carne\nChili sin carne með hrísgrjónum, vegan sýrðum rjóma og nachos\nHvítkáls- og gulrótarhrásalat með sellerífræjum"
+    },
+    {
+      "date": "23/12/2026",
+      "cafeteria": "root",
+      "items": "Frönsk lauksúpa\nSteikt lambalæri með svörtum hvítlauk, béarnaise og portersósu\nGraskersrisotto\nHátíðar-Waldorfsalat með eplum, sellerí og vínberjum"
     }
   ],
 

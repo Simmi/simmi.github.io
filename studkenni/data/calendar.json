@@ -583,7 +583,8 @@
     },
     {
       "title": "Litlu jól Stuðkennis",
-      "date": "09/12/2026 9:00",
+      "date": "10/12/2026 9:00",
+      "end": "10:30",
       "color": "#0D5F69",
       "promo_days_before": 5,
       "priority": 2,

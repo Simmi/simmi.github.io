@@ -184,11 +184,21 @@ function parseDeadline(str) {
   return { date: datePart, time: timePart ?? null, at: new Date(yyyy, mm - 1, dd, h, min) };
 }
 
+// Optional event end: "HH:MM" (same day as the event's date) or a full
+// "DD/MM/YYYY HH:MM" for events that run over several days.
+function eventEndAt(e) {
+  if (!e.end) return null;
+  const end = String(e.end).trim();
+  return parseDeadline(/^\d{1,2}:\d{2}$/.test(end) ? `${splitDateTime(e.date).date} ${end}` : end).at;
+}
+
 // Returns events whose promo window is active today.
 // An event with a registration_deadline is first promoted for sign-up
 // (phase 'registration', counting down to the deadline) during the
 // registration_promo_days_before window (falls back to promo_days_before).
 // After the deadline it is promoted as usual ahead of the event date.
+// With an `end`, the event shows until that time (also across several days)
+// instead of through the end of its date.
 // test_display shows the event regardless of its dates (to preview it):
 // true as the event itself, "registration" as its registration panel.
 // Sorted by priority (1=main first) then by days remaining.
@@ -211,6 +221,11 @@ function getActiveEvents(events) {
           return { ...base, phase: 'registration', days, deadline };
       }
       const days = daysUntil(e.date);
+      const endAt = eventEndAt(e);
+      if (endAt) {
+        return now < endAt && days <= e.promo_days_before
+          ? { ...base, phase: 'event', days: Math.max(days, 0) } : null;
+      }
       return days >= 0 && days <= e.promo_days_before ? { ...base, phase: 'event', days } : null;
     })
     .filter(Boolean)

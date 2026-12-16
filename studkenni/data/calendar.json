@@ -598,6 +598,22 @@
       "test_display": false
     },
     {
+      "title": "Jólabjórsmakk",
+      "date": "16/12/2026 16:30",
+      "color": "#305A59",
+      "promo_days_before": 2,
+      "priority": 2,
+      "graphic": [
+        "images/events/ChristmasBeer-header.jpg"
+      ],
+      "description": "Komum saman og smökkum nokkra unaðslega jólabjóra.",
+      "registration_description": "",
+      "facts": [],
+      "showPresenterAvatar": true,
+      "specificPresenter": "images/people/stjorn/pixar_snorri_kynnir.png",
+      "test_display": false
+    },
+    {
       "title": "Jólaboð Halla og Giggu",
       "date": "21/11/2026",
       "color": "#D3011C",

@@ -395,10 +395,11 @@ function startPresenterAvatarRotation(images) {
   }, 10 * 60 * 1000);
 }
 
-function presenterAvatarHtml(images) {
+// specific: an event's own presenter image, shown as is (no random pick)
+function presenterAvatarHtml(images, specific = null) {
   return `
     <div class="presenter-avatar">
-      <img id="presenter-avatar-a" class="presenter-avatar-img" src="${pickPresenterAvatar(images)}" alt="">
+      <img id="presenter-avatar-a" class="presenter-avatar-img" src="${specific ?? pickPresenterAvatar(images)}" alt="">
       <img id="presenter-avatar-b" class="presenter-avatar-img" src="" alt="" style="opacity:0">
     </div>
   `;
@@ -591,8 +592,10 @@ function renderEvent(main, secondaries = [], avatarGraphics = []) {
   const images = eventImages(main);
   const poster = eventPoster(main);
   preloadImages(images);
-  const showAvatar = main.showPresenterAvatar === true && avatarGraphics.length > 0;
-  if (showAvatar) preloadImages(avatarGraphics);
+  // specificPresenter pins one image for this event instead of rotating the shared list
+  const specificPresenter = main.specificPresenter ?? null;
+  const showAvatar = main.showPresenterAvatar === true && (specificPresenter || avatarGraphics.length > 0);
+  if (showAvatar && !specificPresenter) preloadImages(avatarGraphics);
 
   const panels = secondaries.map(secondaryPanelHtml);
   const hasSecondary = panels.length > 0;
@@ -635,9 +638,10 @@ function renderEvent(main, secondaries = [], avatarGraphics = []) {
             </div>` : ''}
         </div>` : ''}
     </div>
-    ${showAvatar ? presenterAvatarHtml(avatarGraphics) : ''}
+    ${showAvatar ? presenterAvatarHtml(avatarGraphics, specificPresenter) : ''}
   `;
-  if (showAvatar && avatarGraphics.length > 1) startPresenterAvatarRotation(avatarGraphics);
+  if (presenterAvatarInterval) clearInterval(presenterAvatarInterval);
+  if (showAvatar && !specificPresenter && avatarGraphics.length > 1) startPresenterAvatarRotation(avatarGraphics);
   if (main.facts && main.facts.length > 0) startEventFactRotation(main.facts);
   if (images.length > 1) startEventImageRotation(images);
   if (panels.length > 1) startSecondaryRotation(panels);
